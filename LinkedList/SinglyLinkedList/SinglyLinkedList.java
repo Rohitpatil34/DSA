@@ -63,6 +63,7 @@ public class SinglyLinkedList{
         Node newNode = new Node();
         Node temp = head;
         for(int i=0;i<pos-1;i++){
+            
             temp = temp.next;
 
         }
