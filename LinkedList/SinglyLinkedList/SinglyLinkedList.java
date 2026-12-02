@@ -22,7 +22,7 @@ public class SinglyLinkedList{
 
     // Insertion at begining
     public void insertatbeginning(int data){
-        Node newNode = new Node();
+        Node newNode = new Node(data);
         if(head==null){
             head = newNode;
             tail = newNode; 
@@ -35,6 +35,7 @@ public class SinglyLinkedList{
     }
 
     public void insertatend(int data){
+        Node newNode = new Node(data);
         if(head==null){
             head = newNode;
             tail = newNode;
@@ -60,7 +61,7 @@ public class SinglyLinkedList{
             insertatend(data);
             return;
         }
-        Node newNode = new Node();
+        Node newNode = new Node(data);
         Node temp = head;
         for(int i=0;i<pos-1;i++){
             
@@ -72,7 +73,45 @@ public class SinglyLinkedList{
         size++;
     }
 
+    public void Traversal(){
+        if(head==null){
+            System.out.println("The list is empty");
+            return;
+        }
+        Node temp = head;
+        while(temp!=null){
+            System.out.print(temp.data + " ");
+            temp = temp.next;
+        }
+    }
+
+    public int getSize(){
+        return size;
+    }
+
     public static void main(String[] args) {
-        
+        SinglyLinkedList list = new SinglyLinkedList();
+
+        // Insert at beginning
+        list.insertatbeginning(10);
+        list.insertatbeginning(20);
+
+        // Insert at end
+        list.insertatend(30);
+        list.insertatend(40);
+
+        System.out.println("Linked List:");
+        list.Traversal();
+        System.out.println("Before inserting 25 at position 2:");
+         System.out.println("Size: " + list.getSize());
+
+        // Insert at position
+        list.insertatposition(25, 2);
+
+        System.out.println("After inserting 25 at position 2:");
+        list.Traversal();
+
+        System.out.println("Size: " + list.getSize());
+    
     }
 }
