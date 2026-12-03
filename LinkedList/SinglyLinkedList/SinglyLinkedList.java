@@ -89,6 +89,15 @@ public class SinglyLinkedList{
         return size;
     }
 
+    public int gethead(){
+        if(head==null){
+            return -1;
+        }else{
+            return head.data;
+        }
+        
+    }
+
     public static void main(String[] args) {
         SinglyLinkedList list = new SinglyLinkedList();
 
