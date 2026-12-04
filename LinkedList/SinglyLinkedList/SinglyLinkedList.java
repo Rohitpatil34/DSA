@@ -18,6 +18,7 @@ public class SinglyLinkedList{
         this.head = null;
         this.tail = null;
         this.size = 0;
+        
     }
 
     // Insertion at begining
