@@ -86,6 +86,50 @@ public class SinglyLinkedList{
         }
     }
 
+    // Searching based on position
+    public int FindPos(int key){
+        Node temp = head;
+        int pos = 1;
+        
+        while(temp!=null){
+            if(temp.data==key){
+                System.out.println("Element "+key+" Found at position: "+pos);
+                return pos;
+            }
+            else{
+                temp = temp.next;
+                pos++;
+            }
+        }
+        return -1;
+    }
+
+    // Update using position
+    public void UpdateatPosition(int pos, int element){
+        Node temp = head;
+        int count =1;
+
+        if(temp==null){
+            System.out.println("Linked List is empty");
+            return;
+        }
+        if(pos<1){
+            System.out.println("Invalid Position");
+            return;
+        }
+        while(count<pos && temp!=null){
+            
+            
+            temp = temp.next;
+            count++;
+        }
+        if(temp==null){
+            System.out.println("Position not found");
+        }
+        temp.data = element;
+        System.out.println("Element added ");
+    }
+
     public int getSize(){
         return size;
     }
@@ -98,6 +142,8 @@ public class SinglyLinkedList{
         }
         
     }
+
+
 
     public static void main(String[] args) {
         SinglyLinkedList list = new SinglyLinkedList();
@@ -122,6 +168,10 @@ public class SinglyLinkedList{
         list.Traversal();
 
         System.out.println("Size: " + list.getSize());
+
+        list.FindPos(30);
+        list.UpdateatPosition(3,70);
+
     
     }
 }
