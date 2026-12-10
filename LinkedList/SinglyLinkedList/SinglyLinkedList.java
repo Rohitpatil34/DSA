@@ -131,6 +131,25 @@ public class SinglyLinkedList{
         System.out.println("Element added ");
     }
 
+    // deletion of head
+    public void Deletehead(){
+        if(head==null){
+            System.out.println("Linked list is empty");
+        }
+        head = head.next;
+        System.out.println("Head Deleted..");
+    }
+
+    public void Deletetail(){
+        if(head==null){
+            System.out.println("Linked List is empty");
+        }
+        Node temp = head;
+        if(head.next==null){
+            
+        }
+    }
+
     public int getSize(){
         return size;
     }
@@ -172,6 +191,11 @@ public class SinglyLinkedList{
 
         list.FindPos(30);
         list.UpdateatPosition(3,70);
+
+        list.Deletehead();
+        list.Traversal();
+
+
 
     
     }
